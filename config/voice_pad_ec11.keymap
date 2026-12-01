@@ -1,0 +1,24 @@
+/*
+ * Voice Pad, build A: EC11 knob.
+ * Knob turns send Down/Up on the base layer and step BT profiles on SYS.
+ */
+
+#include "voice_pad.dtsi"
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "Base";
+            bindings = <VP_BASE_KEYS>;
+            sensor-bindings = <&inc_dec_kp DOWN UP>;
+        };
+
+        sys_layer {
+            display-name = "Sys";
+            bindings = <VP_SYS_KEYS>;
+            sensor-bindings = <&bt_step>;
+        };
+    };
+};

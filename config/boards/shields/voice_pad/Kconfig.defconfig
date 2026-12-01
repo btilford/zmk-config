@@ -1,0 +1,7 @@
+if SHIELD_VOICE_PAD_EC11
+
+# Each build gets its own BLE name so they can all be paired at once.
+config ZMK_KEYBOARD_NAME
+    default "Voice Pad K"
+
+endif

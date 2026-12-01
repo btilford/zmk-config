@@ -1,0 +1,32 @@
+/*
+ * Voice Pad hardware shared by every build: three keys and the scroll
+ * control's push switch, each wired from a XIAO pin to GND (direct, no
+ * diodes). Positions 0-3 are the same on every build:
+ *
+ *   0 = D0 talk   1 = D1 accept   2 = D2 cancel   3 = D3 scroll push
+ *
+ * A build adds its scroll hardware (encoder, d-pad, stick, ball) in its own
+ * overlay; a d-pad build appends positions 4-7 to the kscan.
+ */
+
+#define VOICE_PAD_KEY_GPIOS                                 \
+    <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,           \
+    <&xiao_d 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,           \
+    <&xiao_d 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,           \
+    <&xiao_d 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    /* The XIAO's onboard RGB LED, for zmk-rgbled-widget (profile and
+     * connection blinks). Same aliases rgbled_adapter sets on boards it
+     * knows; the pinned widget only ships an overlay for the newer
+     * xiao_ble board name, not seeeduino_xiao_ble. */
+    aliases {
+        led-red = &led0;
+        led-green = &led1;
+        led-blue = &led2;
+    };
+};

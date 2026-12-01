@@ -89,3 +89,9 @@ include:
   - board: corne_min_right
     shield: settings_reset
     artifact-name: corne_min_right_settings_reset
+
+  # Voice Pad (handwired 3-key + scroll macropad, XIAO nRF52840).
+  # Build A: EC11 knob. Shield lives in config/boards/shields/voice_pad.
+  - board: seeeduino_xiao_ble
+    shield: voice_pad_ec11
+    artifact-name: voice_pad_ec11

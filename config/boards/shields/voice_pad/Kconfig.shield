@@ -1,0 +1,5 @@
+# Voice Pad: 3-key + scroll Bluetooth macropad on a Seeed XIAO nRF52840.
+# One shield per scroll build; they share voice_pad.dtsi.
+
+config SHIELD_VOICE_PAD_EC11
+    def_bool $(shields_list_contains,voice_pad_ec11)
